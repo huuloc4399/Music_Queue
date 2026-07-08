@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Music Queue</title>
+    <style>
+        :root {
+            --bg-color: #121212; --card-bg: #1e1e1e;
+            --accent: #bb86fc; --danger: #cf6679; --skip: #03dac6;
+            --text-main: #ffffff; --text-sub: #b0b0b0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color); color: var(--text-main);
+            margin: 0; padding: 20px;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .container { width: 100%; max-width: 600px; }
+        
+        #admin-badge {
+            display: none; background: var(--danger); color: white;
+            padding: 5px 15px; border-radius: 4px; font-weight: bold;
+            margin-bottom: 20px; text-transform: uppercase;
+        }
+
+        .input-group { display: flex; gap: 10px; margin-bottom: 30px; }
+        input {
+            flex: 1; padding: 12px; border-radius: 8px;
+            border: 1px solid #333; background: #2c2c2c; color: white; outline: none;
+        }
+        input:focus { border-color: var(--accent); }
+        .btn-add {
+            padding: 12px 24px; border-radius: 8px; border: none;
+            background: var(--accent); color: #000; font-weight: bold; cursor: pointer;
+        }
+
+        .now-playing {
+            background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+            padding: 20px; border-radius: 12px;
+            border-left: 5px solid var(--accent);
+            display: flex; align-items: center; gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5); margin-bottom: 20px;
+            position: relative;
+        }
+        .thumb { width: 80px; height: 45px; background: #000; border-radius: 4px; object-fit: cover; }
+        .info { flex: 1; }
+        .info h3 { margin: 0 0 5px 0; font-size: 14px; color: var(--accent); text-transform: uppercase; }
+        .info p { margin: 0; font-size: 16px; font-weight: 500; }
+
+        /* Skip button */
+        .btn-skip-current {
+            background: var(--skip); color: #000; border: none;
+            padding: 8px 15px; border-radius: 20px; font-weight: bold;
+            cursor: pointer; display: none; transition: 0.2s;
+        }
+        .btn-skip-current:hover { transform: scale(1.05); }
+
+        .queue-list { background: var(--card-bg); border-radius: 12px; overflow: hidden; }
+        .queue-header { padding: 15px; background: #252525; border-bottom: 1px solid #333; font-weight: bold; }
+        .queue-item {
+            display: flex; align-items: center; padding: 12px 15px;
+            border-bottom: 1px solid #2a2a2a; gap: 10px;
+        }
+        .queue-item:last-child { border-bottom: none; }
+        .queue-item img { width: 50px; height: 28px; border-radius: 3px; object-fit: cover; }
+        .queue-item .song-title { flex: 1; font-size: 14px; color: var(--text-sub); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        
+        .btn-delete {
+            background: var(--danger); color: white; border: none;
+            width: 30px; height: 30px; border-radius: 50%;
+            cursor: pointer; font-weight: bold; display: none;
+            align-items: center; justify-content: center;
+        }
+        
+        body.admin-mode .btn-delete { display: flex; }
+        body.admin-mode .btn-skip-current { display: block; }
+
+        /* GIFs */
+        .gif-zone {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .gif-zone h3 {
+            color: var(--accent);
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        .gif-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap; 
+        }
+        .gif-item {
+            height: 80px;
+            width: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .gif-item:hover {
+            transform: scale(1.1) rotate(2deg);
+            z-index: 2;
+        }
+
+        .empty-msg { padding: 20px; text-align: center; color: #555; font-style: italic; }
+        #message { position: fixed; bottom: 20px; right: 20px; background: #28a745; color: white; padding: 10px 20px; border-radius: 5px; opacity: 0; transition: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="admin-badge">ADMIN MODE</div>
+
+        <div class="input-group">
+            <input type="text" id="linkInput" placeholder="Dán link YouTube vào đây...">
+            <button class="btn-add" onclick="addSong()">Request</button>
+        </div>
+
+        <div class="now-playing">
+            <img id="np-thumb" class="thumb" src="" alt="">
+            <div class="info">
+                <h3>Playing</h3>
+                <p id="np-title">Loading...</p>
+            </div>
+            <button class="btn-skip-current" onclick="skipCurrentSong()">⏭ Skip</button>
+        </div>
+
+        <div class="queue-list">
+            <div class="queue-header">Queue (<span id="q-count">0</span>)</div>
+            <div id="queue-container"></div>
+        </div>
+
+        <div class="gif-zone">
+            <h3></h3>
+            <div class="gif-container">
+                <img class="gif-item" src="https://media.tenor.com/s6b_m6fCF0sAAAAj/miku-miku-dance.gif" alt="">
+                <img class="gif-item" src="https://media1.tenor.com/m/rALKssnOGWAAAAAd/hatsune-miku-miku.gif" alt="">
+                <img class="gif-item" src="https://media1.tenor.com/m/e8TRuZYSjwQAAAAC/miku-this-person-is-km-near-your-house.gif" alt="">
+            </div>
+        </div>
+        </div>
+    <div id="message">Notification</div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const isAdmin = urlParams.get('admin') === '1';
+
+        if (isAdmin) {
+            document.body.classList.add('admin-mode');
+            document.getElementById('admin-badge').style.display = 'inline-block';
+        }
+
+        function addSong() {
+            const link = document.getElementById('linkInput').value;
+            if(!link) return;
+            const btn = document.querySelector('.btn-add');
+            btn.innerText = "..."; btn.disabled = true;
+
+            const formData = new FormData();
+            formData.append('link', link);
+            fetch('/add', { method: 'POST', body: formData })
+            .then(res => res.json())
+            .then(data => {
+                showToast(data.message, data.status === 'error' ? 'red' : 'green');
+                if(data.status === 'success') document.getElementById('linkInput').value = '';
+                updateStatus();
+            })
+            .finally(() => { btn.innerText = "Request"; btn.disabled = false; });
+        }
+
+        function removeSong(id) {
+            if(!confirm("Remove this song?")) return;
+            const formData = new FormData();
+            formData.append('id', id);
+            fetch('/remove', { method: 'POST', body: formData })
+            .then(res => res.json()).then(data => { updateStatus(); });
+        }
+
+        function skipCurrentSong() {
+            if(!confirm("Skip the current song?")) return;
+            fetch('/trigger_skip', { method: 'POST' })
+            .then(res => res.json())
+            .then(data => showToast(data.message, 'orange'));
+        }
+
+        function showToast(msg, color='green') {
+            const el = document.getElementById('message');
+            el.innerText = msg;
+            el.style.backgroundColor = color === 'red' ? '#cf6679' : (color === 'orange' ? '#ff9800' : '#28a745');
+            el.style.opacity = 1;
+            setTimeout(() => el.style.opacity = 0, 3000);
+        }
+
+        function updateStatus() {
+            fetch('/status_api')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('np-title').innerText = data.current.title;
+                const thumb = document.getElementById('np-thumb');
+                thumb.src = data.current.thumbnail || '';
+                thumb.style.display = data.current.thumbnail ? "block" : "none";
+
+                const container = document.getElementById('queue-container');
+                document.getElementById('q-count').innerText = data.queue.length;
+                container.innerHTML = '';
+
+                if (data.queue.length === 0) {
+                    container.innerHTML = '<div class="empty-msg">Queue is empty.</div>';
+                } else {
+                    data.queue.forEach((song, index) => {
+                        const div = document.createElement('div');
+                        div.className = 'queue-item';
+                        div.innerHTML = `
+                            <span>#${index + 1}</span>
+                            <img src="${song.thumbnail}" onerror="this.style.display='none'">
+                            <span class="song-title">${song.title}</span>
+                            <button class="btn-delete" onclick="removeSong('${song.id}')">X</button>
+                        `;
+                        container.appendChild(div);
+                    });
+                }
+            });
+        }
+        setInterval(updateStatus, 2000);
+        updateStatus();
+    </script>
+</body>
+</html>

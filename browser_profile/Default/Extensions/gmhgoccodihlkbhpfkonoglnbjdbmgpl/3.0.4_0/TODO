@@ -1,0 +1,16 @@
+Settings:
+
+- Spotify API
+  -Spotify API, no track handling
+- Overlay customization?
+
+- Custom fonts
+- Nightbot song request
+
+Server:
+
+- redo scanner storage getters (it sucks)
+
+---
+
+- Using cover as background rather than gradient

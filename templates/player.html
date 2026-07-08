@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Player (Auto Skip Errors)</title>
+    <style>
+        body { margin: 0; background-color: #000; overflow: hidden; font-family: sans-serif; }
+        #player { width: 100vw; height: 100vh; position: absolute; }
+        
+        #status-overlay {
+            position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
+            display: none; justify-content: center; align-items: center;
+            color: #ff5555; font-size: 24px; font-weight: bold;
+            background: rgba(0,0,0,0.9); z-index: 10; text-align: center; padding: 20px;
+        }
+        
+        #start-overlay {
+            position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.8); z-index: 999;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center; color: white;
+            cursor: pointer;
+        }
+        #start-overlay h1 { border: 2px solid white; padding: 20px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <div id="player"></div>
+    
+    <div id="status-overlay">Processing error...</div>
+
+    <div id="start-overlay" onclick="startSystem()">
+        <h1>CLICK TO START</h1>
+        <p>(Click once to grant music playback permissions)</p>
+    </div>
+
+    <script>
+        var player;
+        var isStarted = false;
+        var retryCount = 0;
+        var maxRetries = 3; 
+
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '100%', width: '100%',
+                playerVars: {
+                    'autoplay': 0, 
+                    'controls': 0, 
+                    'showinfo': 0, 
+                    'rel': 0,
+                    'origin': window.location.origin
+                },
+                events: {
+                    'onStateChange': onPlayerStateChange,
+                    'onError': onPlayerError
+                }
+            });
+        }
+
+        function startSystem() {
+            if (isStarted) return;
+            isStarted = true;
+            document.getElementById('start-overlay').style.display = 'none';
+            checkQueue();
+    
+            setInterval(() => {
+                fetch('/check_skip').then(r => r.json()).then(data => {
+                    if (data.skip) {
+                        showError("Admin has pressed Skip...");
+                        checkQueue();
+                    }
+                }).catch(e=>{});
+            }, 1000);
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+                hideError();
+                retryCount = 0;
+                
+                if (player.setPlaybackQuality) {
+                    player.setPlaybackQuality('small');
+                }
+
+                var videoData = player.getVideoData();
+                fetch('/update_title', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title: videoData.title })
+                });
+            }
+
+            if (event.data === YT.PlayerState.ENDED) {
+                checkQueue();
+            }
+        }
+
+        function onPlayerError(event) {
+            console.error("Mã lỗi YouTube:", event.data);
+
+            // --- ERROR CODE ---
+            
+            if (event.data === 150 || event.data === 101) {
+                showError("Video này chặn phát trên web (Bản quyền).<br>Đang tự động qua bài...");
+                fetch('/update_title', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title: "[Lỗi Bản Quyền] Đang qua bài..." })
+                });
+                setTimeout(checkQueue, 2000);
+                return;
+            }
+
+            if (retryCount < maxRetries) {
+                retryCount++;
+                showError(`Lỗi kết nối. Thử lại lần ${retryCount}...`);
+                setTimeout(() => {
+                    if (player.getVideoData()['video_id']) {
+                        player.playVideo(); 
+                    } else {
+                        checkQueue();
+                    }
+                }, 3000);
+            } else {
+                showError("Không thể tải video này. Đang bỏ qua...");
+                setTimeout(checkQueue, 2000);
+            }
+        }
+
+        function checkQueue() {
+            if (!isStarted) return;
+            
+            fetch('/next_song')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.video_id) {
+                        console.log("Đang load ID:", data.video_id);
+                        player.loadVideoById({
+                            'videoId': data.video_id,
+                            'suggestedQuality': 'small' 
+                        });
+                    } else {
+                        setTimeout(checkQueue, 3000);
+                    }
+                })
+                .catch(e => setTimeout(checkQueue, 3000));
+        }
+        
+        function showError(msg) {
+            const el = document.getElementById('status-overlay');
+            el.innerHTML = msg;
+            el.style.display = 'flex';
+        }
+        function hideError() {
+            document.getElementById('status-overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+{
+   "API_authentification": {
+      "message": "API authentification"
+   },
+   "About": {
+      "message": "About"
+   },
+   "Active": {
+      "message": "Active"
+   },
+   "Active_listener": {
+      "message": "Active listener"
+   },
+   "Background_settings": {
+      "message": "Background settings"
+   },
+   "Behaviour": {
+      "message": "Behaviour"
+   },
+   "Behaviour_settings": {
+      "message": "Behaviour settings"
+   },
+   "Bot_messages": {
+      "message": "Bot messages"
+   },
+   "Client_ID": {
+      "message": "Client ID"
+   },
+   "Client_secret": {
+      "message": "Client secret"
+   },
+   "Connecting_the_spotify_API": {
+      "message": "Connecting the spotify API"
+   },
+   "Contact_me_on": {
+      "message": "Contact me on"
+   },
+   "Copy_BotRix_command": {
+      "message": "Copy BotRix command"
+   },
+   "Copy_Nightbot_command": {
+      "message": "Copy Nightbot command"
+   },
+   "Copy_Stream_elements_command": {
+      "message": "Copy Stream elements command"
+   },
+   "Copy_instance_link": {
+      "message": "Copy instance overlay link"
+   },
+   "Copy_token": {
+      "message": "Copy token"
+   },
+   "Create_an_instance": {
+      "message": "Create an instance"
+   },
+   "Create_new_instance": {
+      "message": "Create new instance"
+   },
+   "DETECT_PAUSE_EXPLANATIONS": {
+      "message": "The scanner will detect if the music is paused based on the timestamp and trigger a pause state"
+   },
+   "DISPLAY_PAUSE_EXPLANATIONS": {
+      "message": "The overlay will be greyed out when the music is paused instead of disappearing"
+   },
+   "DISPLAY_SONG_CHANGE_EXPLANATIONS": {
+      "message": "The overlay will appear when the song changes then disapear after a few seconds"
+   },
+   "DURATION_The_current_song_duration_might_not_be_always_available": {
+      "message": "[DURATION]: The current song duration (might not be always available)"
+   },
+   "Default_message": {
+      "message": "Default message"
+   },
+   "Detailled_documentation": {
+      "message": "Detailled documentation"
+   },
+   "Detect_pause": {
+      "message": "Detect pause"
+   },
+   "Display_overlay_when_paused": {
+      "message": "Display overlay when paused"
+   },
+   "Display_progress_bar": {
+      "message": "Display progress bar"
+   },
+   "Display_subtitle": {
+      "message": "Display subtitle"
+   },
+   "Display_the_song_cover": {
+      "message": "Display the song cover"
+   },
+   "Display_title": {
+      "message": "Display title"
+   },
+   "Dynamic_values": {
+      "message": "Dynamic values"
+   },
+   "Error_message": {
+      "message": "Error message"
+   },
+   "FAQ": {
+      "message": "FAQ"
+   },
+   "FAQA1": {
+      "message": "If you encounter any issue with a tab not updating the overlay, the best way to solve it is to reload the tab (maybe multiple times). If that does not work, check that the link in the browser source is correct and as a last ressort you can re-enablee the extension."
+   },
+   "FAQA2": {
+      "message": "Due to technical reasons, it is impossible to read colours from cover arts from platforms such as Youtube and youtube music. It's also impossible to fetch covers from some platforms such as deezer or epidemic sound."
+   },
+   "FAQQ1": {
+      "message": "I am listening to a tab but the overlay is not updating, what can I do?"
+   },
+   "FAQQ2": {
+      "message": "Some platforms do not have the colored gradient but instead the cover as content background, why is that?"
+   },
+   "Font": {
+      "message": "Font"
+   },
+   "Import_style_from_clipboard": {
+      "message": "Import style from clipboard"
+   },
+   "Inactive": {
+      "message": "Inactive"
+   },
+   "Installing_the_overlay": {
+      "message": "Installing the overlay"
+   },
+   "Instance": {
+      "message": "Instance"
+   },
+   "Instance_link": {
+      "message": "Instance link"
+   },
+   "Instance_settings": {
+      "message": "Instance settings"
+   },
+   "Instance_token": {
+      "message": "Instance token"
+   },
+   "Integration": {
+      "message": "Integration"
+   },
+   "Integration_settings": {
+      "message": "Integration settings"
+   },
+   "LINK_The_URL_of_the_current_listening_tab": {
+      "message": "[LINK]: The URL of the current listening tab"
+   },
+   "Like_the_extension_Share_and_star_it": {
+      "message": "Like the extension? Share and star it!"
+   },
+   "Listening_to": {
+      "message": "Listening to"
+   },
+   "Load_an_instance": {
+      "message": "Load an instance"
+   },
+   "Load_instance_from_token": {
+      "message": "Load instance from token"
+   },
+   "Loading_a_token_will_destroy_the_previous_instance": {
+      "message": "⚠️Loading a token will destroy the previous instance"
+   },
+   "Log_in": {
+      "message": "Log-in"
+   },
+   "Log_out": {
+      "message": "Log-out"
+   },
+   "Login": {
+      "message": "Login"
+   },
+   "Logout": {
+      "message": "Logout"
+   },
+   "Only_display_on_song_change": {
+      "message": "Only display on song change"
+   },
+   "Overlay": {
+      "message": "Overlay"
+   },
+   "Overlay_settings": {
+      "message": "Overlay settings"
+   },
+   "Overlay_style": {
+      "message": "Overlay style"
+   },
+   "Paused": {
+      "message": "Paused"
+   },
+   "Paused_message": {
+      "message": "Paused message"
+   },
+   "Primary_gradient_color": {
+      "message": "Primary gradient color"
+   },
+   "Progress_bar_background_color": {
+      "message": "Progress bar background color"
+   },
+   "Progress_bar_color": {
+      "message": "Progress bar color"
+   },
+   "Progress_bar_settings": {
+      "message": "Progress bar settings"
+   },
+   "Quick_guides": {
+      "message": "Quick guides"
+   },
+   "SONG_The_current_song_name": {
+      "message": "[SONG]: The current song name"
+   },
+   "SUBTITLE_The_current_song_chapter_or_song_author": {
+      "message": "[SUBTITLE]: The current song chapter or song author"
+   },
+   "Save": {
+      "message": "Save"
+   },
+   "Secondary_gradient_color": {
+      "message": "Secondary gradient color"
+   },
+   "Send_suggestions_and_report_issues_on_the_": {
+      "message": "Send suggestions and report issues on the "
+   },
+   "Smart_tab_change": {
+      "message": "Smart tab change"
+   },
+   "Spotify_API": {
+      "message": "Spotify API"
+   },
+   "Spotify_API_setup": {
+      "message": "Spotify API setup"
+   },
+   "Start": {
+      "message": "Start"
+   },
+   "Status": {
+      "message": "Status"
+   },
+   "Stop": {
+      "message": "Stop"
+   },
+   "Subtitle_color": {
+      "message": "Subtitle color"
+   },
+   "Supported_platforms": {
+      "message": "Supported platforms"
+   },
+   "TIME_The_current_song_progression_might_not_be_always_available": {
+      "message": "[TIME]: The current song progression (might not be always available)"
+   },
+   "Text_settings": {
+      "message": "Text settings"
+   },
+   "The_extension_will_try_to_always_be_listening_on_an_active_tab_instead_of_waiting_for_a_manual_change": {
+      "message": "The extension will try to always be listening on an active tab instead of waiting for a manual change"
+   },
+   "The_overlay_will_disappear_if_you_pause_the_music_instead_of_displaying_a_pause_message": {
+      "message": "The overlay will disappear if you pause the music instead of displaying a pause message"
+   },
+   "The_scanner_will_detect_if_the_music_is_paused_based_on_the_timestamp_and_trigger_a_pause_state": {
+      "message": "The scanner will detect if the music is paused based on the timestamp and trigger a pause state"
+   },
+   "Title_color": {
+      "message": "Title color"
+   },
+   "Use_cover_as_content_background": {
+      "message": "Use cover as content background"
+   },
+   "Whether_or_not_the_overlay_should_try_to_use_the_songs_art_colorsimage_as_the_background_for_the_content_box": {
+      "message": "Whether or not the overlay should try to use the song's art colors / image as the background for the content box"
+   },
+   "Whether_or_not_the_overlay_will_display_the_songs_art": {
+      "message": "Whether or not the overlay will display the song's art"
+   },
+   "You_can_use_dynamic_values_to_insert_data_into_the_bot_answer": {
+      "message": "You can use dynamic values to insert data into the bot answer:"
+   },
+   "_or_on_": {
+      "message": " or on "
+   },
+   "an_issue": {
+      "message": "An issue? "
+   },
+   "change_overlay_style": {
+      "message": "Change overlay style"
+   },
+   "change_the_overlay_style": {
+      "message": "Change the overlay style"
+   },
+   "copy_custom_command": {
+      "message": "Copy custom command"
+   },
+   "copy_the_integration_command": {
+      "message": "Copy the integration command"
+   },
+   "createAnInstanceFirst": {
+      "message": "Create an instance first!"
+   },
+   "defaultIntegrationMessage": {
+      "message": "Current song: [LINK]"
+   },
+   "docs": {
+      "message": "Docs"
+   },
+   "errorIntegrationMessage": {
+      "message": "Unable to get current song name!"
+   },
+   "extensionName": {
+      "message": "Music on Stream"
+   },
+   "extension_information": {
+      "message": "Extension information"
+   },
+   "extension_version": {
+      "message": "Extension version"
+   },
+   "find_more_docs": {
+      "message": "Find more documentation on the \u003Ca target='_blank' href='https://omega-2.gitbook.io/music-on-stream-docs/'>Gitbook\u003C/a>"
+   },
+   "how_to_install": {
+      "message": "1) - Create an instance \u003Cbr>2) - Copy the overlay link \u003Cbr>3) - Head to OBS or streamlabs and create a browser source \u003Cbr>4) - Paste the overlay link into the source URL \u003Cbr>5) - Set the width to 800px and height to 400px \u003Cbr>\u003Cbr>The default overlay should appear, this overlay will update while listening to tabs"
+   },
+   "how_to_install_spotify_1": {
+      "message": "1) - Head to \u003Ca href='https://developer.spotify.com/'>Spotify for developers\u003C/a> and login with your spotify account \u003Cbr>2) - Head to the \u003Ca href='https://developer.spotify.com/dashboard'>Dashboard \u003C/a> and create an app \u003Cbr>3) - Name the app (the name does not matter) and set the redirect URI to: \u003Cbr>"
+   },
+   "how_to_install_spotify_2": {
+      "message": "4) - Select Web API and save the app \u003Cbr>5) - Open the settings and copy the client ID and the client secret into the fields\u003Cbr>6) - Click the login button to link your account\u003Cbr>\u003Cbr>You should see the Spotify API option in the scanners list in the extension's popup"
+   },
+   "integration_explanations": {
+      "message": "The extension can be configured to answer to a nightbot command, you do not need to update the nightbot command each time you make a change.\u003Cbr>\u003Cbr> To get started, create a new custom command in your Nightbot dashboard and paste the custom command string provided below into the message field"
+   },
+   "invalidOverlayStyle": {
+      "message": "Invalid overlay style in the clipboard"
+   },
+   "overlayStyleImported": {
+      "message": "Successfully import style"
+   },
+   "paste_this_command_into_a_custom_command_in_your_bot_dashboard": {
+      "message": "Paste this command into a custom command in your bot dashboard"
+   },
+   "pausedIntegrationMessage": {
+      "message": "The music is currently paused"
+   },
+   "preview": {
+      "message": "Preview"
+   },
+   "progress_font": {
+      "message": "Progress font"
+   },
+   "redirect_url": {
+      "message": "Redirect URL"
+   },
+   "spotifyAlreadyLogged": {
+      "message": "You are already logged in"
+   },
+   "spotifyCredentialsMissing": {
+      "message": "You must set the ID and Secret first ! Find them in your app at https://developer.spotify.com/dashboard"
+   },
+   "spotifyLogged": {
+      "message": "Status: Logged in"
+   },
+   "spotifyNotLogged": {
+      "message": "Status: Not logged in"
+   },
+   "styles_library": {
+      "message": "Styles library"
+   },
+   "subtitle_font": {
+      "message": "Subtitle font"
+   },
+   "testLink": {
+      "message": "LOL"
+   },
+   "textCopiedToClipboard": {
+      "message": "Text copied to clipboard"
+   },
+   "title_font": {
+      "message": "Title font"
+   },
+   "token": {
+      "message": "Token"
+   },
+   "updateName": {
+      "message": "2.2 - Revamp"
+   },
+   "update_information": {
+      "message": "Update information"
+   },
+   "update_information_text": {
+      "message": "Version: v3\u003Cbr> - Full rework under the hood for easier maintainability and better flexibility\u003Cbr> - New overlay style with more customization options\u003Cbr>"
+   },
+   "use_cover_image_as_content_background": {
+      "message": "Use cover image as content background"
+   },
+   "waiting_connecting": {
+      "message": "Waiting for server..."
+   }
+}
