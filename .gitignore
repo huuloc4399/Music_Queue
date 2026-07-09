@@ -2,3 +2,4 @@ browser_profile/
 chrome_bin/
 python_embed/
 __pycache__/
+cloudflared.exe
