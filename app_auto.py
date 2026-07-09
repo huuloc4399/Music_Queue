@@ -34,11 +34,14 @@ def get_video_info(video_id):
 def start_browser_bot():
     global driver, is_playing, skip_flag, current_song_info
     
-    browser_path = os.path.join(base_dir, "chrome_bin", "chrome.exe")
+    browser_path = os.environ.get("SYSTEM_CHROME_PATH")
     driver_path = os.path.join(base_dir, "chrome_bin", "chromedriver.exe")
     
-    if not os.path.exists(browser_path) or not os.path.exists(driver_path):
-        print("Chrome or Chromedriver not found. Please ensure they are in the 'chrome_bin' directory.")
+    if not browser_path or not os.path.exists(browser_path):
+        browser_path = os.path.join(base_dir, "chrome_bin", "chrome.exe")
+        
+    if not os.path.exists(browser_path):
+        print("Cannot found Chrome.exe")
         return
         
     options = Options()
@@ -50,6 +53,8 @@ def start_browser_bot():
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--no-first-run")
     options.add_argument("--no-default-browser-check")
+    options.add_argument("--disable-gpu")
+    options.add_argument("--remote-allow-origins=*")
     options.add_experimental_option("excludeSwitches", ["enable-automation", "enable-logging"])
     options.add_experimental_option('useAutomationExtension', False)
     options.add_argument("--disable-blink-features=AutomationControlled")
@@ -62,36 +67,43 @@ def start_browser_bot():
     try:
         driver = webdriver.Chrome(service=service, options=options)
         driver.set_window_size(1280, 720)
-        driver.get("data:text/html,<h1 style='color:green; font-family:sans-serif; text-align:center; margin-top:20%'>BOT DA SAN SANG!</h1>")
+        driver.get("data:text/html,<h1 style='color:green; font-family:sans-serif; text-align:center; margin-top:20%'>READY!</h1>")
         while True:
             try:
                 if skip_flag:
                     is_playing = False
                     skip_flag = False
-                    driver.get("data:text/html,<h1>Switching to next song...</h1>")
+                    driver.get("data:text/html,<h1>Skipping...</h1>")
                     time.sleep(1)
+                
                 if not is_playing and len(music_queue) > 0:
                     song = music_queue.pop(0)
                     current_song_info = song
+                    print(f">>> BOT : {song['title']}")
                     driver.get(f"https://www.youtube.com/watch?v={song['id']}")
                     is_playing = True
                     time.sleep(5) 
+                
                 if is_playing:
                     try:
-                        is_ended = driver.execute_script("return document.querySelector('video').ended")
-                        try:
-                            skip_btns = driver.find_elements(By.CLASS_NAME, "ytp-ad-skip-button")
-                            for btn in skip_btns: btn.click()
-                        except: pass
-                        if is_ended:
-                            is_playing = False
-                            current_song_info = {'title': 'None', 'thumbnail': '', 'id': ''}
+                        skip_btns = driver.find_elements(By.CLASS_NAME, "ytp-ad-skip-button") + driver.find_elements(By.CLASS_NAME, "ytp-skip-ad-button")
+                        for btn in skip_btns: 
+                            btn.click()
                     except: pass
+                    
+                    try:
+                        is_ended = driver.execute_script("var v = document.querySelector('video'); return v ? v.ended : false;")
+                        if is_ended:
+                            print(">>> BOT : Song ended")
+                            is_playing = False
+                            current_song_info = {'title': 'Empty', 'thumbnail': '', 'id': ''}
+                    except: pass
+                
                 time.sleep(1)
             except:
                 time.sleep(2)
     except Exception as e:
-        print(f"Error in start_browser_bot: {e}")
+        print(f"Error: {e}")
 
 def extract_video_id(url):
     regex = r"(?:v=|\/)([0-9A-Za-z_-]{11})"
