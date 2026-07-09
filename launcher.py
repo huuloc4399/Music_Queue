@@ -86,32 +86,18 @@ def download_cloudflared():
     if os.path.exists(cf_path):
         return cf_path
 
-    print(">>> Cloudflared binary missing. Downloading official package...")
-    cf_url = "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.zip"
-    cf_zip = os.path.join(base_dir, "cloudflared.zip")
+    print(">>> Cloudflared binary missing. Downloading official executable...")
+    cf_url = "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe"
     
     try:
-        print("+ Downloading Cloudflared...")
-        urllib.request.urlretrieve(cf_url, cf_zip)
-        
-        print("+ Extracting Cloudflared file...")
-        extract_dir = os.path.join(base_dir, "cf_temp")
-        with zipfile.ZipFile(cf_zip, 'r') as zip_ref:
-            zip_ref.extractall(extract_dir)
-            
-        for file in os.listdir(extract_dir):
-            if file.endswith(".exe"):
-                shutil.move(os.path.join(extract_dir, file), cf_path)
-                break
-                
-        os.remove(cf_zip)
-        shutil.rmtree(extract_dir, ignore_errors=True)
+        print("+ Downloading Cloudflared executable...")
+        urllib.request.urlretrieve(cf_url, cf_path)
         print(">>> Cloudflared setup complete!")
         return cf_path
     except Exception as e:
         print(f"Error downloading Cloudflared: {e}")
         return None
-
+    
 def start_cloudflare_tunnel():
     cf_path = download_cloudflared()
     if cf_path and os.path.exists(cf_path):
