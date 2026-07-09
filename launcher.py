@@ -4,6 +4,7 @@ import subprocess
 import shutil
 import urllib.request
 import zipfile
+import threading
 
 base_dir = os.path.abspath(os.path.dirname(__file__))
 chrome_bin_dir = os.path.join(base_dir, "chrome_bin")
@@ -14,7 +15,7 @@ def check_and_install_requirements():
         import selenium
         import requests
     except ImportError:
-        print(">>> Auto installing...")
+        print(">>> Missing dependencies. Installing automatically...")
         req_path = os.path.join(base_dir, "requirements.txt")
         if os.path.exists(req_path):
             subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", req_path])
@@ -42,7 +43,7 @@ def download_chrome_standalone():
     if os.path.exists(chrome_exe) and os.path.exists(driver_exe):
         return chrome_exe, driver_exe
 
-    print(">>> Can not find Chrome. Downloading chrome standalone...")
+    print(">>> Standalone Chrome not found. Downloading lightweight version...")
     
     chrome_url = "https://storage.googleapis.com/chrome-for-testing-public/120.0.6099.109/win64/chrome-win64.zip"
     driver_url = "https://storage.googleapis.com/chrome-for-testing-public/120.0.6099.109/win64/chromedriver-win64.zip"
@@ -75,29 +76,39 @@ def download_chrome_standalone():
         shutil.rmtree(os.path.join(chrome_bin_dir, "chrome-win64"), ignore_errors=True)
         shutil.rmtree(os.path.join(chrome_bin_dir, "chromedriver-win64"), ignore_errors=True)
         
-        print(">>> Done!")
+        print(">>> Download complete!")
         return chrome_exe, driver_exe
     except Exception as e:
-        print(f"Error while downloading Chrome: {e}")
+        print(f"Error downloading Chrome: {e}")
         return None, None
+
+def start_cloudflare_tunnel():
+    cf_path = os.path.join(base_dir, "cloudflared.exe")
+    if os.path.exists(cf_path):
+        print(">>> Starting Cloudflare Tunnel...")
+        subprocess.Popen([cf_path, "tunnel", "--url", "http://127.0.0.1:5000"], creationflags=subprocess.CREATE_NEW_CONSOLE)
+    else:
+        print(">>> Warning: cloudflared.exe not found. Remote tunnel skipped.")
 
 def main():
     check_and_install_requirements()
     
     chrome_path = find_system_chrome()
     if chrome_path:
-        print(f">>> Found Chrome: {chrome_path}")
+        print(f">>> Found system Chrome: {chrome_path}")
         os.environ["SYSTEM_CHROME_PATH"] = chrome_path
     else:
         chrome_exe, driver_exe = download_chrome_standalone()
         if chrome_exe:
             os.environ["SYSTEM_CHROME_PATH"] = chrome_exe
 
+    start_cloudflare_tunnel()
+
     script_path = os.path.join(base_dir, "app_auto.py")
     if os.path.exists(script_path):
         subprocess.call([sys.executable, script_path])
     else:
-        print("Can not find file app_auto.py")
+        print("Error: app_auto.py not found.")
 
 if __name__ == "__main__":
     main()
