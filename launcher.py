@@ -4,7 +4,6 @@ import subprocess
 import shutil
 import urllib.request
 import zipfile
-import threading
 
 base_dir = os.path.abspath(os.path.dirname(__file__))
 chrome_bin_dir = os.path.join(base_dir, "chrome_bin")
@@ -57,7 +56,7 @@ def download_chrome_standalone():
         print("+ Downloading Chromedriver...")
         urllib.request.urlretrieve(driver_url, driver_zip)
         
-        print("+ Extracting files...")
+        print("+ Extracting Chrome files...")
         with zipfile.ZipFile(chrome_zip, 'r') as zip_ref:
             zip_ref.extractall(chrome_bin_dir)
         with zipfile.ZipFile(driver_zip, 'r') as zip_ref:
@@ -76,19 +75,50 @@ def download_chrome_standalone():
         shutil.rmtree(os.path.join(chrome_bin_dir, "chrome-win64"), ignore_errors=True)
         shutil.rmtree(os.path.join(chrome_bin_dir, "chromedriver-win64"), ignore_errors=True)
         
-        print(">>> Download complete!")
+        print(">>> Browser download complete!")
         return chrome_exe, driver_exe
     except Exception as e:
         print(f"Error downloading Chrome: {e}")
         return None, None
 
-def start_cloudflare_tunnel():
+def download_cloudflared():
     cf_path = os.path.join(base_dir, "cloudflared.exe")
     if os.path.exists(cf_path):
+        return cf_path
+
+    print(">>> Cloudflared binary missing. Downloading official package...")
+    cf_url = "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.zip"
+    cf_zip = os.path.join(base_dir, "cloudflared.zip")
+    
+    try:
+        print("+ Downloading Cloudflared...")
+        urllib.request.urlretrieve(cf_url, cf_zip)
+        
+        print("+ Extracting Cloudflared file...")
+        extract_dir = os.path.join(base_dir, "cf_temp")
+        with zipfile.ZipFile(cf_zip, 'r') as zip_ref:
+            zip_ref.extractall(extract_dir)
+            
+        for file in os.listdir(extract_dir):
+            if file.endswith(".exe"):
+                shutil.move(os.path.join(extract_dir, file), cf_path)
+                break
+                
+        os.remove(cf_zip)
+        shutil.rmtree(extract_dir, ignore_errors=True)
+        print(">>> Cloudflared setup complete!")
+        return cf_path
+    except Exception as e:
+        print(f"Error downloading Cloudflared: {e}")
+        return None
+
+def start_cloudflare_tunnel():
+    cf_path = download_cloudflared()
+    if cf_path and os.path.exists(cf_path):
         print(">>> Starting Cloudflare Tunnel...")
         subprocess.Popen([cf_path, "tunnel", "--url", "http://127.0.0.1:5000"], creationflags=subprocess.CREATE_NEW_CONSOLE)
     else:
-        print(">>> Warning: cloudflared.exe not found. Remote tunnel skipped.")
+        print(">>> Error: Could not launch Cloudflare Tunnel.")
 
 def main():
     check_and_install_requirements()
