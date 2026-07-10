@@ -36,7 +36,7 @@ Once launched, three core operations execute simultaneously:
 
 + **Backend Instance**: A background Flask server handles request tracking via local port `5000`.
 + **Automated Player**: A dedicated Chrome automation window opens with the status page "BOT IS READY!". Leave this window active; minimizing or maximizing it is fine, but do not close it.
-+ **Local Controller**: Your default web browser automatically launches the management page at `http://127.0.0.1:5000`.
++ **Local Controller**: Your default web browser automatically launches the management page at `http://127.0.0.1:5000/?admin=1`.
 + **Remote Access**: The secondary command console displays an active Cloudflare connection string (e.g., `https://<random-subdomain>.trycloudflare.com`). Distribute this link to external users or mobile devices to allow remote track additions.
 
 ---
